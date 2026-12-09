@@ -1,0 +1,35 @@
+# Secrets: never commit
+.env
+*.env
+!.env.example
+**/secrets/
+*.key
+*.pem
+tailscale*.json
+
+# Real Samba config (may contain usernames/paths); commit only the .example
+services/samba/smb.conf
+
+# Service data volumes
+services/postgis/pgdata/
+services/pihole/etc-pihole/
+services/pihole/etc-dnsmasq.d/
+services/webodm/WebODM/
+
+# Data and outputs: too large / not for git
+data/
+backups/
+*.tif
+*.tiff
+*.laz
+*.las
+*.jpg
+*.JPG
+*.dng
+*.sql
+*.dump
+
+# OS / editor
+.DS_Store
+*.swp
+.vscode/

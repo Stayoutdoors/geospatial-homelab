@@ -1,0 +1,20 @@
+# Append these shares to /etc/samba/smb.conf on the server.
+# Replace USERNAME, then: sudo smbpasswd -a USERNAME && sudo systemctl restart smbd
+
+[global]
+   min protocol = SMB2
+   vfs objects = fruit streams_xattr
+   fruit:metadata = stream
+   fruit:model = MacSamba
+
+[drone]
+   path = /srv/drone
+   read only = no
+   valid users = USERNAME
+
+[timemachine]
+   path = /srv/timemachine
+   read only = no
+   valid users = USERNAME
+   fruit:time machine = yes
+   fruit:time machine max size = 1T

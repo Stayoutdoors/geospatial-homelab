@@ -1,0 +1,17 @@
+# Before first start, free port 53 on Ubuntu (see docs/install.md, "Pi-hole").
+services:
+  pihole:
+    image: pihole/pihole:latest
+    container_name: pihole
+    restart: unless-stopped
+    env_file: ../../.env
+    ports:
+      - "53:53/tcp"
+      - "53:53/udp"
+      - "8080:80/tcp"   # dashboard at http://<server>:8080/admin
+    environment:
+      TZ: ${TZ}
+      FTLCONF_webserver_api_password: ${PIHOLE_WEB_PASSWORD}
+      FTLCONF_dns_listeningMode: "ALL"   # needed with Docker's bridge network, or LAN/Tailscale clients get refused
+    volumes:
+      - ./etc-pihole:/etc/pihole
