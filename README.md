@@ -10,6 +10,10 @@ An always-on home server for drone photogrammetry, spatial data, and network ser
 - **Pi-hole:** network-wide DNS ad and tracker blocking
 - **Tailscale:** secure remote access from anywhere, no open ports
 
+## Projects built on it
+
+- **[Mare Island Bando 3D Model](https://github.com/Stayoutdoors/Mare-Island-Bando-3D-Model):** an orthophoto and textured 3D model of an abandoned building, processed in WebODM on this server ([interactive viewer](https://stayoutdoors.github.io/Mare-Island-Bando-3D-Model/)).
+
 ## Architecture
 
 ```
