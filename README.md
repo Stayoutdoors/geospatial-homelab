@@ -63,6 +63,8 @@ See [docs/install.md](docs/install.md).
 - [x] WebODM (project storage on `/srv/data/webodm`)
 - [x] Cockpit web dashboard
 - [x] Fan control (mbpfan; cores ~70 °C under WebODM load instead of 84–86 °C)
+- [ ] HP laptop (Windows) on the network and Tailscale, as a second machine for WebODM jobs
+- [ ] ClusterODX (formerly ClusterODM) on the Mac mini, with a NodeODX node on the HP laptop, so both share WebODM processing
 - [ ] Backups (local + off-site): **in progress**. Script and guide are written; server setup is next.
 
 ## License
