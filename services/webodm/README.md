@@ -55,4 +55,4 @@ Flight photos → Samba share (`/srv/drone/incoming`) → WebODM task → output
 ## Notes
 
 - CPU-only on this hardware (Intel HD 4000; no CUDA).
-- Overflow option: run a NodeODM container on another machine and add it as a processing node.
+- A second machine runs NodeODX as an extra processing node: see [docs/processing-nodes.md](../../docs/processing-nodes.md).

@@ -44,7 +44,7 @@ An always-on home server for drone photogrammetry, spatial data, and network ser
 ## Repo layout
 
 ```
-docs/        install guide, design decisions
+docs/        install guide, processing nodes, design decisions
 services/    one folder per service (compose files, config examples)
 scripts/     backups and automation
 .env.example variable names only; copy to .env (gitignored)
@@ -67,7 +67,8 @@ See [docs/install.md](docs/install.md).
 - [x] WebODM (project storage on `/srv/data/webodm`)
 - [x] Cockpit web dashboard
 - [x] Fan control (mbpfan; cores ~70 °C under WebODM load instead of 84–86 °C)
-- [ ] HP laptop (Windows) on the network and Tailscale, as a second machine for WebODM jobs
+- [x] Gigabit wired LAN between machines (926 Mbit/s with iperf3); `.local` names via avahi
+- [x] HP laptop (Windows) as a WebODM processing node: NodeODX in Docker Desktop, about 3–4× the Mac mini's speed ([docs/processing-nodes.md](docs/processing-nodes.md))
 - [ ] ClusterODX (formerly ClusterODM) on the Mac mini, with a NodeODX node on the HP laptop, so both share WebODM processing
 - [ ] Backups (local + off-site): **in progress**. Script and guide are written; server setup is next.
 
