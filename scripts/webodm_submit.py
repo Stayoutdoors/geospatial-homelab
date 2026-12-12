@@ -39,6 +39,9 @@ from pathlib import Path
 
 # Preset option sets. Each option is a {"name", "value"} pair, the format
 # WebODM's API expects. "default" sends no options, so ODM's defaults apply.
+# Note: WebODM rejects any option whose value is false/0/empty ("Invalid
+# options"). Off is already ODM's default for on/off flags, so just leave
+# those out (auto-boundary is off unless you turn it on).
 PRESETS = {
     "default": [],
     "fast-ortho": [{"name": "fast-orthophoto", "value": True}],
@@ -46,7 +49,6 @@ PRESETS = {
     "3d-ultra": [
         {"name": "feature-quality", "value": "ultra"},
         {"name": "min-num-features", "value": 16000},
-        {"name": "auto-boundary", "value": False},
     ],
 }
 
@@ -160,6 +162,8 @@ def main():
     project_id = find_or_create_project(args.url, token, args.project)
     node_id = find_node(args.url, token, args.node)
     options = PRESETS[args.preset] + [parse_option(o) for o in args.option]
+    # Drop false/0/empty values: WebODM refuses them, and off is the default.
+    options = [o for o in options if o["value"]]
 
     task_info = {
         "name": args.name or args.folder.resolve().name,
