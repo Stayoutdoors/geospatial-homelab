@@ -59,13 +59,25 @@ def read_exif(folder: Path) -> list[dict]:
     return json.loads(result.stdout)
 
 
+def to_number(value):
+    """Turn an EXIF value into a float, or None if it is missing or not a number.
+
+    DJI writes some values with a plus sign, like "+7.80". JSON has no plus
+    sign on numbers, so exiftool hands those over as text. float() reads them.
+    """
+    try:
+        return float(value)
+    except (TypeError, ValueError):
+        return None
+
+
 def classify(photo: dict, nadir_max: float, oblique_max: float) -> str:
     """Name the angle group of one photo from its gimbal pitch.
 
     Pitch is in degrees: 0 is level with the horizon, -90 is straight down.
     So a more negative number means the camera points further down.
     """
-    pitch = photo.get("GimbalPitchDegree")
+    pitch = photo["GimbalPitchDegree"]
     if pitch is None:
         return "no pitch"          # not a DJI photo, or the tag is missing
     if pitch <= nadir_max:
@@ -112,6 +124,9 @@ def main() -> None:
     # --- 2. Read EXIF and add an angle group to each photo -----------------
     photos = read_exif(src)
     for p in photos:
+        # Clean the numeric fields first, so the comparisons below work.
+        for key in ("GimbalPitchDegree", "RelativeAltitude"):
+            p[key] = to_number(p.get(key))
         p["Group"] = classify(p, args.nadir_max, args.oblique_max)
 
     # --- 3. Save the CSV ----------------------------------------------------
@@ -128,7 +143,7 @@ def main() -> None:
     nadir_set = [p for p in photos if p["Group"] == "nadir"]
     set_3d = [p for p in photos
               if p["Group"] in ("nadir", "oblique")
-              and (p.get("RelativeAltitude") or 0) >= args.min_height]
+              and (p["RelativeAltitude"] or 0) >= args.min_height]
 
     # --- 5. Print the counts ------------------------------------------------
     print(f"{len(photos)} photos")
